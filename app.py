@@ -35,12 +35,10 @@ TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w500"
 
 def get_tmdb_api_key():
     """Read the TMDB key from Streamlit secrets or an environment variable."""
->>>>>>> c73e033a5f68d50bb305a9e7711ad3af1380ebf3
     try:
         key = st.secrets.get("TMDB_API_KEY", "")
     except Exception:
         key = ""
-<<<<<<< HEAD
 
     return str(key or os.getenv("TMDB_API_KEY", "")).strip()
 
@@ -92,7 +90,6 @@ def fetch_poster(movie_id: int, api_key: str):
     """Return (poster URL, error message). Never crash the recommendation UI."""
     if not api_key:
         return None, "TMDB API key is not configured."
-=======
     return key or os.getenv("TMDB_API_KEY", "")
 
 
@@ -101,7 +98,6 @@ def fetch_poster(movie_id, api_key):
     """Fetch a movie poster. Return a placeholder if TMDB has no poster or request fails."""
     if not api_key:
         return "https://placehold.co/500x750?text=Add+TMDB+API+Key"
->>>>>>> c73e033a5f68d50bb305a9e7711ad3af1380ebf3
 
     try:
         response = requests.get(
@@ -109,7 +105,6 @@ def fetch_poster(movie_id, api_key):
             params={"api_key": api_key, "language": "en-US"},
             timeout=15,
         )
-<<<<<<< HEAD
 
         if response.status_code == 401:
             return None, "TMDB rejected the API key (401). Check the v3 API key in Secrets."
@@ -173,7 +168,7 @@ except Exception as exc:
         "Required files: app.py, movies.csv, and similarity.npz. "
         "All three must be in the same GitHub folder."
     )
-=======
+
         if response.status_code != 200:
             return "https://placehold.co/500x750?text=Poster+Unavailable"
 
@@ -277,7 +272,6 @@ if st.button("🍿 Show Recommendations", type="primary", use_container_width=Fa
             # Keep the page readable; report a representative issue once.
             unique_errors = list(dict.fromkeys(poster_errors))
             st.caption("Poster note: " + unique_errors[0])
-=======
         "TMDB API key is not configured. Recommendations will work, "
         "but posters will show placeholders until you add the key."
     )
@@ -299,4 +293,3 @@ if st.button("Show Recommendations", type="primary"):
             with column:
                 st.image(item["poster"], use_container_width=True)
                 st.markdown(f"**{item['title']}**")
->>>>>>> c73e033a5f68d50bb305a9e7711ad3af1380ebf3
