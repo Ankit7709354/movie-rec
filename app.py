@@ -21,7 +21,7 @@ TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w500"
 # ----------------------------- TMDB key -------------------------------
 def get_tmdb_api_key() -> str:
     """Read the TMDB v3 API key from Streamlit Secrets or environment variables."""
-=======
+
 import os
 import requests
 import numpy as np
