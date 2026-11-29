@@ -1,7 +1,22 @@
+<<<<<<< HEAD
+=======
+# Python
+>>>>>>> c73e033a5f68d50bb305a9e7711ad3af1380ebf3
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+<<<<<<< HEAD
 .streamlit/secrets.toml
 .DS_Store
 Thumbs.db
+=======
+
+# Streamlit secrets (NEVER commit API keys)
+.streamlit/secrets.toml
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+>>>>>>> c73e033a5f68d50bb305a9e7711ad3af1380ebf3
