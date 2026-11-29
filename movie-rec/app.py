@@ -7,7 +7,6 @@ import requests
 import streamlit as st
 
 
-# ----------------------------- Page setup -----------------------------
 st.set_page_config(
     page_title="Movie Recommendation System",
     page_icon="🎬",
@@ -18,10 +17,9 @@ BASE_DIR = Path(__file__).resolve().parent
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w500"
 
 
-# ----------------------------- TMDB key -------------------------------
 def get_tmdb_api_key() -> str:
     """Read the TMDB v3 API key from Streamlit Secrets or environment variables."""
-=======
+
 import os
 import requests
 import numpy as np
@@ -40,12 +38,10 @@ def get_tmdb_api_key():
         key = st.secrets.get("TMDB_API_KEY", "")
     except Exception:
         key = ""
-<<<<<<< HEAD
 
     return str(key or os.getenv("TMDB_API_KEY", "")).strip()
 
 
-# ----------------------------- Load data ------------------------------
 @st.cache_data(show_spinner=False)
 def load_data():
     movies_path = BASE_DIR / "movies.csv"
@@ -86,13 +82,12 @@ def load_data():
     return movie_data, similarity_matrix
 
 
-# ----------------------------- TMDB posters ---------------------------
 @st.cache_data(show_spinner=False, ttl=3600)
 def fetch_poster(movie_id: int, api_key: str):
     """Return (poster URL, error message). Never crash the recommendation UI."""
     if not api_key:
         return None, "TMDB API key is not configured."
-=======
+
     return key or os.getenv("TMDB_API_KEY", "")
 
 
@@ -101,7 +96,7 @@ def fetch_poster(movie_id, api_key):
     """Fetch a movie poster. Return a placeholder if TMDB has no poster or request fails."""
     if not api_key:
         return "https://placehold.co/500x750?text=Add+TMDB+API+Key"
->>>>>>> c73e033a5f68d50bb305a9e7711ad3af1380ebf3
+
 
     try:
         response = requests.get(
@@ -109,7 +104,6 @@ def fetch_poster(movie_id, api_key):
             params={"api_key": api_key, "language": "en-US"},
             timeout=15,
         )
-<<<<<<< HEAD
 
         if response.status_code == 401:
             return None, "TMDB rejected the API key (401). Check the v3 API key in Secrets."
@@ -128,7 +122,6 @@ def fetch_poster(movie_id, api_key):
         return None, f"Network error while contacting TMDB: {exc}"
 
 
-# ----------------------------- Recommendations ------------------------
 def recommend(movie_title, movie_data, similarity_matrix):
     matching_rows = movie_data.index[movie_data["title"] == movie_title].tolist()
     if not matching_rows:
@@ -159,7 +152,6 @@ def recommend(movie_title, movie_data, similarity_matrix):
     return recommendations
 
 
-# ----------------------------- Main UI --------------------------------
 st.title("🎬 Movie Recommendation System")
 st.write("Choose a movie and discover five similar movies.")
 
@@ -173,7 +165,7 @@ except Exception as exc:
         "Required files: app.py, movies.csv, and similarity.npz. "
         "All three must be in the same GitHub folder."
     )
-=======
+
         if response.status_code != 200:
             return "https://placehold.co/500x750?text=Poster+Unavailable"
 
@@ -231,13 +223,11 @@ try:
     movies, similarity = load_data()
 except Exception as error:
     st.error(f"Could not load project data: {error}")
->>>>>>> c73e033a5f68d50bb305a9e7711ad3af1380ebf3
     st.stop()
 
 api_key = get_tmdb_api_key()
 if not api_key:
     st.warning(
-<<<<<<< HEAD
         "TMDB API key is not configured. Movie recommendations will still work, "
         "but posters cannot load until you add TMDB_API_KEY in Streamlit Secrets."
     )
@@ -277,7 +267,7 @@ if st.button("🍿 Show Recommendations", type="primary", use_container_width=Fa
             # Keep the page readable; report a representative issue once.
             unique_errors = list(dict.fromkeys(poster_errors))
             st.caption("Poster note: " + unique_errors[0])
-=======
+
         "TMDB API key is not configured. Recommendations will work, "
         "but posters will show placeholders until you add the key."
     )
@@ -299,4 +289,3 @@ if st.button("Show Recommendations", type="primary"):
             with column:
                 st.image(item["poster"], use_container_width=True)
                 st.markdown(f"**{item['title']}**")
->>>>>>> c73e033a5f68d50bb305a9e7711ad3af1380ebf3
